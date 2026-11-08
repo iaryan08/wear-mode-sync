@@ -234,11 +234,9 @@ public class DNDNotificationService extends NotificationListenerService {
                 }
                 byte[] data = wearSignal.toByteArray();
                 for (Node node : connectedNodes) {
-                    if (node.isNearby()) {
-                        Task<Integer> sendTask = Wearable.getMessageClient(context).sendMessage(node.getId(), DND_SYNC_MESSAGE_PATH, data);
-                        sendTask.addOnSuccessListener(res -> Log.d(TAG, "send successful to node: " + node.getId()));
-                        sendTask.addOnFailureListener(e -> Log.e(TAG, "send failed to node: " + node.getId(), e));
-                    }
+                    Task<Integer> sendTask = Wearable.getMessageClient(context).sendMessage(node.getId(), DND_SYNC_MESSAGE_PATH, data);
+                    sendTask.addOnSuccessListener(res -> Log.d(TAG, "send successful to node: " + node.getId() + ", nearby: " + node.isNearby()));
+                    sendTask.addOnFailureListener(e -> Log.e(TAG, "send failed to node: " + node.getId(), e));
                 }
             } catch (ExecutionException | InterruptedException e) {
                 Log.e(TAG, "Error sending wear sync", e);

@@ -412,14 +412,12 @@ public class DNDNotificationService extends NotificationListenerService {
                 Log.d(TAG, "Unable to retrieve node with sync capability!");
             } else {
                 for (Node node : connectedNodes) {
-                    if (node.isNearby()) {
-                        byte[] data = phoneSignal.toByteArray();
-                        Task<Integer> sendTask =
-                                Wearable.getMessageClient(context).sendMessage(node.getId(), DND_SYNC_MESSAGE_PATH, data);
+                    byte[] data = phoneSignal.toByteArray();
+                    Task<Integer> sendTask =
+                            Wearable.getMessageClient(context).sendMessage(node.getId(), DND_SYNC_MESSAGE_PATH, data);
 
-                        sendTask.addOnSuccessListener(integer -> Log.d(TAG, "send successful! Receiver node id: " + node.getId()));
-                        sendTask.addOnFailureListener(e -> Log.d(TAG, "send failed! Receiver node id: " + node.getId()));
-                    }
+                    sendTask.addOnSuccessListener(integer -> Log.d(TAG, "send successful! Receiver node id: " + node.getId() + ", nearby: " + node.isNearby()));
+                    sendTask.addOnFailureListener(e -> Log.d(TAG, "send failed! Receiver node id: " + node.getId()));
                 }
             }
         });
