@@ -303,7 +303,7 @@ public class DNDNotificationService extends NotificationListenerService {
             Notification notification = new NotificationCompat.Builder(this, FGS_CHANNEL_ID)
                     .setContentTitle(getString(R.string.app_name))
                     .setContentText(getString(R.string.fgs_notif_text))
-                    .setSmallIcon(R.mipmap.ic_launcher)
+                    .setSmallIcon(R.drawable.ic_watch)
                     .setOngoing(true)
                     .setPriority(NotificationCompat.PRIORITY_MIN)
                     .setCategory(NotificationCompat.CATEGORY_SERVICE)

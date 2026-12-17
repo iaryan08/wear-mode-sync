@@ -136,7 +136,7 @@ public class DNDSyncListenerService extends WearableListenerService {
             NotificationCompat.Builder builder = new NotificationCompat.Builder(this, ALERT_CHANNEL_ID)
                     .setSmallIcon(R.drawable.ic_battery_alert)
                     .setContentTitle("Watch Battery Low")
-                    .setContentText("Galaxy Watch battery is at " + pct + "%")
+                    .setContentText("Watch battery is at " + pct + "%")
                     .setPriority(NotificationCompat.PRIORITY_HIGH)
                     .setDefaults(NotificationCompat.DEFAULT_ALL)
                     .setAutoCancel(true);

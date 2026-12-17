@@ -6,10 +6,9 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <!-- Required companion permissions for FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE in Android 14+ (API 34+) -->
+    <!-- connectedDevice FGS (Android 14+) needs one qualifying permission; CHANGE_NETWORK_STATE is a
+         normal (install-time) permission, so no runtime prompt and no "Nearby devices" permission. -->
     <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
-    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
-    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
 
     <application

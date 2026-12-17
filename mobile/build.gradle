@@ -17,8 +17,10 @@ android {
     defaultConfig {
         applicationId "com.aryan.wearmodesync"
         minSdk 34
-        targetSdk 34
-        versionCode 6
+        targetSdk 36
+        // Phone and watch builds share one applicationId on Play, so their versionCodes must never
+        // collide: phone = N, watch = 1000000 + N.
+        versionCode 7
         versionName "3.1"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
@@ -39,7 +41,11 @@ android {
         release {
             minifyEnabled true
             shrinkResources true
-            signingConfig localProperties.getProperty('KEYSTORE_PATH') != null ? signingConfigs.release : signingConfigs.debug
+            // Never fall back to the debug key: Play rejects debug-signed bundles and Play Protect
+            // treats debug-signed APKs as untrusted. Without a keystore the release build is unsigned.
+            if (localProperties.getProperty('KEYSTORE_PATH') != null) {
+                signingConfig signingConfigs.release
+            }
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }

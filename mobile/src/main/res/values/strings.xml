@@ -1,8 +1,8 @@
 <resources>
     <string name="app_name">Wear Sync</string>
     <string name="app_version">v3.1</string>
-    <string name="header_subtitle">Samsung Galaxy Watch Synchronizer</string>
-    <string name="watch_connected">Galaxy Watch Connected</string>
+    <string name="header_subtitle">Phone and Wear OS mode sync</string>
+    <string name="watch_connected">Watch connected</string>
     <string name="searching_watch">Searching for Watch…</string>
     <string name="sync_now">Sync Now</string>
     <string name="syncing">Syncing…</string>

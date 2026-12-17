@@ -95,7 +95,7 @@ public class MainActivity extends AppCompatActivity {
      * - Plateau safe zone across central ~55% of the viewport (scale 1.0x, alpha 1.0)
      * - Accelerated non-linear drop-off at upper and lower horizons (fast shrink to 0.70x, fade to 0.45)
      */
-    public static class OneUILayoutCallback extends WearableLinearLayoutManager.LayoutCallback {
+    public static class CurvedLayoutCallback extends WearableLinearLayoutManager.LayoutCallback {
         private static final float EDGE_THRESHOLD = 0.42f;
         private static final float MIN_SCALE = 0.70f;
         private static final float MIN_ALPHA = 0.62f;
@@ -135,7 +135,7 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
 
         recyclerView = findViewById(R.id.wearable_recycler_view);
-        WearableLinearLayoutManager layoutManager = new WearableLinearLayoutManager(this, new OneUILayoutCallback());
+        WearableLinearLayoutManager layoutManager = new WearableLinearLayoutManager(this, new CurvedLayoutCallback());
         recyclerView.setLayoutManager(layoutManager);
         recyclerView.setEdgeItemsCenteringEnabled(false);
 
